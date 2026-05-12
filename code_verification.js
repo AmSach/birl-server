@@ -5,5 +5,5 @@
 *
 ***********************************************************************/
 module.exports = function (birlCode) {
-    return birlCode.match(/((#.*include.*)|(system)|(popen)|(fopen)|(fgets)|(execl))/g);
+    return birlCode.match(/((#.*include.*)|(system)|(popen)|(fopen)|(fgets)|(execl)|(fread)|(fwrite))/g);
 }
