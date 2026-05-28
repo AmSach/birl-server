@@ -1,6 +1,5 @@
 const app     = require('express')();
 const cors    = require('cors');
-const fs      = require('fs');
 const birl    = require('./code_exec.js');
 const verif   = require('./code_verification.js');
 
@@ -12,15 +11,10 @@ var corsOptions = {
 app.use(cors(corsOptions));
 
 app.get ('/', function (req, res) {
-    console.log ('-----------------------------------------');
-    console.log ('GET AT \'/\'');
     res.send ('HELLO');
 });
 
 app.post('/compile', cors (corsOptions), function (req, res) {
-    console.log ('-----------------------------------------');
-    console.log ('POST AT \'/compile\'');
-
     // Lendo o JSON
     var body = '';
     req.on('data', function (data) {
@@ -45,5 +39,3 @@ app.options('/compile', cors(corsOptions));
 
 var port = process.env.PORT || 3000;
 app.listen (port);
-console.log ('-----------------------------------------');
-console.log ('Listening at http://localhost:' + port);
